@@ -95,7 +95,7 @@ def petition_admit(req, endpoint):
 
 
 def decode_token(token, verify):
-    """Mirror of decodeAuthorityToken: base64(payloadJson).tag with injected verify."
+    """Mirror of decodeAuthorityToken: base64(payloadJson).tag with injected verify."""
     if not isinstance(token, str) or "." not in token:
         return None, "MALFORMED_TOKEN"
     b64, _, tag = token.rpartition(".")
