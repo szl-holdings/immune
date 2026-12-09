@@ -140,7 +140,7 @@ class ImageBoundaryTests(unittest.TestCase):
         docker = DOCKER_PATH.read_text(encoding="utf-8")
         self.assertIn(
             "FROM public.ecr.aws/docker/library/node:24-alpine@sha256:"
-            "116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5",
+            "c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54",
             docker,
         )
         probe = docker.split("HEALTHCHECK ", 1)[1].split("\n\n", 1)[0]
