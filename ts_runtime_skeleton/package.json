@@ -3,8 +3,8 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "description": "LAP 90 immune lattice TS runtime contract: offline skeleton plus LAP97 loopback-only authority service increment. No external network, no persistence, no process spawn.",
+  "description": "LAP 90 immune lattice TS runtime contract: offline skeleton plus LAP97 loopback authority service and LAP98 receipt-chain walk. No external network, no persistence, no process spawn.",
   "scripts": {
-    "test": "node --test test/authority.test.ts test/negative.test.ts"
+    "test": "node --test test/authority.test.ts test/negative.test.ts test/chain.test.ts"
   }
 }

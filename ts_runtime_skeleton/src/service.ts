@@ -14,6 +14,7 @@ import {
   validateAdmitRequest, encodeAuthorityToken, type AuthorityTokenPayload,
 } from "./authority.ts";
 import { computeReadyz, type RuntimeState } from "./readiness.ts";
+import { verifyChain, type ChainReceipt } from "./ledger.ts";
 
 export const LOOPBACK_HOSTS: readonly string[] = ["127.0.0.1", "::1"];
 
@@ -31,6 +32,7 @@ export interface ServiceConfig {
   maxBodyBytes: number;  // request body cap; larger bodies are refused
   sign: Signer;          // INJECTED per OPT2 primary contract; no keys here
   verify: Verifier;      // INJECTED per OPT2 primary contract
+  chain?: readonly ChainReceipt[]; // optional verified receipt chain (LAP98, contract 3)
 }
 
 export interface RunningAuthority {
@@ -55,6 +57,7 @@ export function createAuthorityService(cfgIn: Partial<ServiceConfig>): Authority
     maxBodyBytes: cfgIn.maxBodyBytes ?? 65536,
     sign: cfgIn.sign as Signer,
     verify: cfgIn.verify as Verifier,
+    chain: cfgIn.chain,
   };
   assertLoopbackHost(cfg.host);
   if (typeof cfg.sign !== "function" || typeof cfg.verify !== "function") {
@@ -62,6 +65,14 @@ export function createAuthorityService(cfgIn: Partial<ServiceConfig>): Authority
   }
   if (!Number.isSafeInteger(cfg.tokenWindowMs) || cfg.tokenWindowMs < 1) {
     throw new Error("REFUSED_BAD_WINDOW");
+  }
+  let pinnedHead: string | null = null;
+  if (cfg.chain !== undefined) {
+    const chainCheck = verifyChain(cfg.chain);
+    if (!chainCheck.ok) {
+      throw new Error("REFUSED_INVALID_CHAIN: " + chainCheck.reason + " " + chainCheck.detail);
+    }
+    pinnedHead = chainCheck.headHash;
   }
   const seenRequestNonces = new Set<string>(); // boot-scoped (contract 6 T7)
   let admitted = 0;
@@ -76,6 +87,10 @@ export function createAuthorityService(cfgIn: Partial<ServiceConfig>): Authority
   };
 
   function admit(req: AdmitRequest): AdmitResponse {
+    if (pinnedHead !== null && req.ledgerHeadHash !== pinnedHead) {
+      denied += 1;
+      return { status: "denied", reason: "LEDGER_MISMATCH" };
+    }
     if (seenRequestNonces.has(req.nonce)) {
       replays += 1;
       denied += 1;
