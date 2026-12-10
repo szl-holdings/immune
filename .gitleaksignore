@@ -1,0 +1,17 @@
+# Commit-pinned generic-api-key false positives (LAP177): sha256 brand-asset digests, revision SHAs and test fixtures. Estate pattern: szl-frontier#388. Future re-exposures still detected.
+d8414992419a355b9c646b990e27b8a387c3ef8a:frontend/public/assets/szl/SOURCE.json:generic-api-key:26
+d8414992419a355b9c646b990e27b8a387c3ef8a:frontend/public/assets/szl/PROJECTION.json:generic-api-key:5
+d8414992419a355b9c646b990e27b8a387c3ef8a:python/immune/static/szl/SOURCE.json:generic-api-key:26
+d8414992419a355b9c646b990e27b8a387c3ef8a:python/immune/static/szl/PROJECTION.json:generic-api-key:5
+d8414992419a355b9c646b990e27b8a387c3ef8a:python/tests/test_presentation.py:generic-api-key:60
+68b496817ac0c5bdac00ba336e2d8ac4014c069b:tests/immune-nexus-ui.test.ts:generic-api-key:21
+68b496817ac0c5bdac00ba336e2d8ac4014c069b:tests/immune-ui-authority.test.ts:generic-api-key:138
+644b4a7ba41e273b43d1c15d8ebcc46418ab5ace:tests/immune-readiness.test.ts:generic-api-key:246
+0546f21d1a2aadcff0a5eff419741a1389effe86:tests/immune-readiness.test.ts:generic-api-key:246
+f323a2f6160df3d3451f96cdbf42d267733f904d:tests/immune-readiness.test.ts:generic-api-key:211
+f5da4439e6c51925f4edc65225764ada59a1650c:tests/immune-readiness.test.ts:generic-api-key:238
+571ced6aae76472f7ff40a13b36ff8ffa20be454:tests/immune-readiness.test.ts:generic-api-key:182
+b728c7f70e55c8e1d0cf24ff51337bd7a272c075:tests/immune-readiness.test.ts:generic-api-key:208
+b728c7f70e55c8e1d0cf24ff51337bd7a272c075:tests/immune-readiness.test.ts:generic-api-key:238
+45046db1a3886e32b70ef1594d98d165ec9ba7d6:tests/immune-ui-authority.test.ts:generic-api-key:46
+a0e188dd65f6962dcc7a3848f84af3e77c78552b:tests/immune-ui-authority.test.ts:generic-api-key:39
