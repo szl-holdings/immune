@@ -1,0 +1,10 @@
+{
+  "name": "immune-lattice-authority-skeleton",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "LAP 90 immune lattice TS runtime contract: offline skeleton plus LAP97 loopback authority service, LAP98 receipt-chain walk, LAP103I pinned cross-process key verification. No external network, no persistence beyond test pin files, no process spawn outside tests.",
+  "scripts": {
+    "test": "node --test test/authority.test.ts test/negative.test.ts test/chain.test.ts test/pinned_service.test.ts"
+  }
+}

@@ -1,0 +1,8 @@
+{
+ "gpu_before": "2337\n483083\n1753693",
+ "gpu_after": "2337\n483083\n1753693",
+ "gpu_unchanged": true,
+ "boot_id": "c5f38b226d6ce563f5be2ebb4b05b236",
+ "port": 41399,
+ "note": "no GPU allocation anywhere in this battery; router target is a stub"
+}
