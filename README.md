@@ -57,6 +57,19 @@ Reproduce the two hashes from source (after `pip install -r python/requirements.
 `runNexus` in `server/routes/immune/nexus-engine.ts` returns the same pair for the
 same input. This is local software evidence only, not deployment or authority proof.
 
+## Scope and data boundary
+
+Clinical scope and data acceptance are UNKNOWN; the excerpt does not state that the repository is not a clinical tool or that inputs are synthetic-only. NEXUS results are measured software simulations. The Lorenz OP table is a historical software result, and local hash reproduction is software evidence only, not deployment or authority proof.
+
+## What this is NOT
+
+- Historical self-signed v1 PASS states do not establish v2 readiness.
+- The Lorenz OP table does not establish current authority or deployment proof.
+- External action authority requires a witnessed v2 deployment and operator lease.
+- Channel B is a privileged-control read-only Python kernel and claims no independent action authority.
+- `POST /api/immune/nexus/run` returns 503 without execution when authority is unavailable.
+- Λ remains Conjecture 1 OPEN and is advisory, never a theorem.
+
 ```bash
 PYTHONPATH=python python3 -c "from immune.nexus import run_nexus; r = run_nexus({'program': 'lorenz', 'mode': 'OP', 'steps': 320, 'dt': 0.01, 'drive': 0.7, 'chaos': 0.45, 'seed': 0.2, 'repeatEvery': 64}); print(r['inputHash'], r['outputHash'])"
 # c5fcc5029392a5e4f7cd65a655d5379cd65d8f915b2ee96a1db5d44e35ea2358 4071a2f2faca744907747cb2cc82a9d841e125fa287240505f9f9a8454a399ac
