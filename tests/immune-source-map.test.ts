@@ -7,8 +7,8 @@ const frontendRequire = createRequire(new URL("../frontend/package.json", import
 const viteRequire = createRequire(rootRequire.resolve("vite"));
 const tailwindViteRequire = createRequire(frontendRequire.resolve("@tailwindcss/vite"));
 const parents = [
-  ["postcss", createRequire(viteRequire.resolve("postcss"))],
-  ["@tailwindcss/node", createRequire(tailwindViteRequire.resolve("@tailwindcss/node"))],
+  ["postcss", createRequire(viteRequire.resolve("postcss")), "1.3.0"],
+  ["@tailwindcss/node", createRequire(tailwindViteRequire.resolve("@tailwindcss/node")), "1.2.2"],
 ] as const;
 
 const basicMap = { version: 3, sources: ["input.css"], names: [], mappings: "AAAA" };
@@ -16,11 +16,13 @@ const indexedMap = (line: number, map: object = basicMap) => ({
   version: 3, sections: [{ offset: { line, column: 0 }, map }],
 });
 
-for (const [parent, parentRequire] of parents) {
+// GHSA-68fv-2mgg-jv7q affects >=1.0.0 <1.2.2. Keep exact lockfile
+// expectations per parent and exercise the security behavior in both versions.
+for (const [parent, parentRequire, expectedVersion] of parents) {
   const { SourceMapConsumer, SourceMapGenerator } = parentRequire("source-map-js");
 
   test(`${parent} resolves source-map-js with the CVE-2026-93749 fix`, () => {
-    assert.equal(parentRequire("source-map-js/package.json").version, "1.2.2");
+    assert.equal(parentRequire("source-map-js/package.json").version, expectedVersion);
   });
 
   test(`${parent} rejects invalid and excessive indexed source-map offsets`, () => {
