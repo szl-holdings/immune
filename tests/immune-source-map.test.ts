@@ -18,11 +18,8 @@ const indexedMap = (line: number, map: object = basicMap) => ({
   version: 3, sections: [{ offset: { line, column: 0 }, map }],
 });
 
-<<<<<<< HEAD
-=======
 // GHSA-68fv-2mgg-jv7q affects >=1.0.0 <1.2.2. Keep exact lockfile
 // expectations per parent and exercise the security behavior in both versions.
->>>>>>> origin/main
 for (const [parent, parentRequire, expectedVersion] of parents) {
   const { SourceMapConsumer, SourceMapGenerator } = parentRequire("source-map-js");
 
