@@ -6,6 +6,8 @@ const rootRequire = createRequire(new URL("../package.json", import.meta.url));
 const frontendRequire = createRequire(new URL("../frontend/package.json", import.meta.url));
 const viteRequire = createRequire(rootRequire.resolve("vite"));
 const tailwindViteRequire = createRequire(frontendRequire.resolve("@tailwindcss/vite"));
+// Exact resolved source-map-js per parent, both at or above the CVE-2026-93749 fix (1.2.2).
+// vite 8.4.2 resolves postcss against source-map-js 1.3.0 in pnpm-lock.yaml.
 const parents = [
   ["postcss", createRequire(viteRequire.resolve("postcss")), "1.3.0"],
   ["@tailwindcss/node", createRequire(tailwindViteRequire.resolve("@tailwindcss/node")), "1.2.2"],
