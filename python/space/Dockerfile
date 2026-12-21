@@ -2,7 +2,7 @@
 # Digest-pinned multi-arch OCI index for python:3.15-slim from mirror.gcr.io (the
 # Docker Hub library/python mirror). Dependabot's docker group refreshes the
 # digest; keep the tag and digest together when changing the runtime line.
-FROM mirror.gcr.io/library/python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
+FROM mirror.gcr.io/library/python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=7860 IMMUNE_DATA_DIR=/app/data/immune
 COPY requirements.txt ./requirements.txt
